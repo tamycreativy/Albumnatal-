@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#234B3A">
+<title>Lista da Ceia · Creativy</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bur:#922B35;--grn:#234B3A;--gold:#D5B77B;--cream:#F8F2E8;--gr:#332D2B;--beige:#F1EADF;--sh:0 10px 30px rgba(51,45,43,.12)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--gr);line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Playfair Display',Lora,Georgia,serif;font-weight:700;line-height:1.12}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 24px;border-radius:99px;font-weight:600;font-size:15.5px;background:var(--bur);color:#fff;box-shadow:0 8px 20px rgba(146,43,53,.25);white-space:nowrap}
+.btn.o{background:#fff;color:var(--bur);box-shadow:none;border:1.5px solid var(--bur)}.btn.g{background:var(--grn);box-shadow:0 8px 20px rgba(35,75,58,.25)}.btn.sm{min-height:38px;padding:0 16px;font-size:14px}
+.hero{position:relative;background:var(--grn);color:var(--cream);padding:34px 22px 30px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:14px;border:1.5px solid rgba(213,183,123,.55);border-radius:22px;pointer-events:none}
+.hero .in{max-width:640px;margin:0 auto;text-align:center;padding:14px 8px}
+.hero small{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font-size:clamp(30px,8vw,44px);margin:10px 0 8px;color:#fff}.hero p{font-size:14.5px;opacity:.9}
+.sample{position:absolute;top:22px;right:22px;z-index:3;background:rgba(255,255,255,.92);color:var(--bur);font-size:11px;font-weight:700;padding:5px 11px;border-radius:99px}
+.prog{max-width:420px;margin:18px auto 0}.prog .b{height:10px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}.prog .b i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .4s}.prog span{display:block;margin-top:8px;font-size:13.5px;color:#e8dcc0}
+.tabs{position:sticky;top:0;z-index:20;background:rgba(248,242,232,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(51,45,43,.08)}.tabs .in{max-width:640px;margin:0 auto;display:flex;gap:8px;padding:10px 16px;align-items:center}
+.seg{display:flex;background:var(--beige);border-radius:99px;padding:3px;flex:1}.seg button{flex:1;padding:9px 10px;border-radius:99px;font-size:14px;font-weight:600;color:#7a6f69}.seg button.on{background:#fff;color:var(--bur);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.me{font-size:12px;color:#7a6f69;white-space:nowrap}.me b{color:var(--gr)}
+.wrap{max-width:640px;margin:0 auto;padding:18px 16px 130px}
+.cat{margin-bottom:24px}.cat h2{font-size:21px;margin:0 2px 10px;display:flex;align-items:center;gap:8px}.cat h2 small{font-family:Inter;font-weight:500;font-size:12.5px;color:#8a7f79}
+.it{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:13px 14px;margin-bottom:9px;box-shadow:0 4px 14px rgba(51,45,43,.07);border:1.5px solid transparent}
+.it.free{border-color:#ead9b5;background:#fffdf7}.it .ic{width:42px;height:42px;border-radius:13px;background:var(--beige);display:flex;align-items:center;justify-content:center;font-size:21px;flex:none}
+.it .tx{flex:1;min-width:0}.it b{display:block;font-size:16px;line-height:1.25}.it span{font-size:12.5px;color:#8a7f79}.it .own{color:var(--grn);font-weight:600;font-size:13px}
+.it .av{width:26px;height:26px;border-radius:50%;background:var(--grn);color:var(--gold);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-right:6px;vertical-align:middle}
+.it.mine{border-color:var(--grn);background:#f1f7f3}
+.who{background:#fff;border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:var(--sh)}.who h3{font-size:18px;display:flex;align-items:center;gap:10px;margin-bottom:8px}.who ul{list-style:none}.who li{padding:6px 0;border-top:1px solid #f0e8da;font-size:15px;display:flex;justify-content:space-between;gap:8px}.who li em{font-style:normal;font-size:12.5px;color:#8a7f79}
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));z-index:25;min-height:54px;padding:0 28px}
+.ov{position:fixed;inset:0;z-index:80;background:rgba(20,14,12,.55);display:none;align-items:flex-end;justify-content:center}.ov.on{display:flex}
+.sheet{background:var(--cream);width:100%;max-width:520px;border-radius:28px 28px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));max-height:90dvh;overflow:auto}@media(min-width:620px){.ov{align-items:center}.sheet{border-radius:28px}}
+.sheet h3{font-size:22px;margin-bottom:4px}.sheet .sub{font-size:13.5px;color:#7a6f69;margin-bottom:14px}
+.field{width:100%;border:1.5px solid #e6dccd;border-radius:14px;padding:13px 15px;font:inherit;font-size:16px;background:#fff;margin-bottom:10px;outline:none}.field:focus{border-color:var(--bur)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}.chip{padding:9px 14px;border-radius:99px;background:#fff;font-size:14px;font-weight:600;border:1.5px solid #e6dccd}.chip.on{background:var(--bur);color:#fff;border-color:var(--bur)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--gr);color:#fff;padding:12px 20px;border-radius:99px;font-size:14px;z-index:99;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
+/* organizador */
+.org{background:#fff;border-radius:20px;padding:18px;box-shadow:var(--sh);margin-bottom:14px}.org h3{font-size:19px;margin-bottom:10px}
+.lkrow{display:flex;gap:8px}.lkrow input{flex:1;min-width:0;border:1.5px solid #e6dccd;border-radius:12px;padding:10px 12px;font:inherit;font-size:13px;background:var(--cream)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.stat{background:#fff;border-radius:16px;padding:12px;text-align:center;box-shadow:0 4px 14px rgba(51,45,43,.07)}.stat b{display:block;font-family:'Playfair Display',serif;font-size:28px;color:var(--bur)}.stat span{font-size:12px;color:#7a6f69}
+.x{color:#a33;font-size:13px;font-weight:600;padding:6px 8px}
+.warn{background:#fff7e4;border:1.5px solid #ead9b5;border-radius:14px;padding:12px 14px;font-size:13.5px;color:#7a5b16;margin-bottom:14px}
+</style>
+</head>
+<body>
+<div class="hero"><div class="sample">EXEMPLO</div><div class="in"><small id="kick">Ceia de Natal</small><h1 id="ttl">Ceia de Natal da Família Souza</h1><p id="meta">24 de dezembro · às 21h · na casa da Vovó Dora</p>
+ <div class="prog"><div class="b"><i id="pb" style="width:0"></i></div><span id="pt"></span></div></div></div>
+<div class="tabs"><div class="in"><div class="seg"><button id="tI" class="on">Itens</button><button id="tW">Quem leva</button></div><div class="me" id="me"></div></div></div>
+<div class="wrap"><div id="orgbox"></div><div id="main"></div></div>
+<button class="btn fab" id="fab">＋ Adicionar um prato</button>
+<div class="ov" id="ov"><div class="sheet" id="sh"></div></div><div class="toast" id="toast"></div>
+<script>
+(function(){'use strict';
+var $=function(i){return document.getElementById(i)};function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var CATS=[['prato','Pratos principais','🍗'],['acomp','Acompanhamentos','🥗'],['sobre','Sobremesas','🍰'],['beb','Bebidas','🥂'],['outros','Descartáveis e outros','🍽️']];
+var ORG=/#\/org/.test(location.hash),ME=localStorage.getItem('cvc_name')||'',ST;
+function load(){try{ST=JSON.parse(localStorage.getItem('cvc_demo')||'null')}catch(e){ST=null}if(!ST){var n=0;function I(c,nm,sv,by){return{id:'i'+(n++),cat:c,name:nm,serves:sv,by:by||null}}
+ ST={items:[I('prato','Peru assado','10','Tia Lúcia'),I('prato','Bacalhau','8','Vovó Dora'),I('prato','Tender com abacaxi','10'),I('acomp','Arroz com passas','12'),I('acomp','Farofa natalina','12','Rafael'),I('acomp','Salpicão','10'),I('acomp','Maionese','10'),I('sobre','Rabanada','12','Camila'),I('sobre','Panetone','10'),I('sobre','Pavê de chocolate','12'),I('beb','Vinho tinto','','Tio Beto'),I('beb','Refrigerantes (3 litros)','',''),I('beb','Suco natural','10'),I('outros','Pratos, copos e talheres','20'),I('outros','Guardanapos e gelo','')]}}}
+function save(){try{localStorage.setItem('cvc_demo',JSON.stringify(ST))}catch(e){}}
+function toast(m){var t=$('toast');t.textContent=m;t.className='toast on';clearTimeout(toast.h);toast.h=setTimeout(function(){t.className='toast'},2400)}
+function sheet(h){$('sh').innerHTML=h;$('ov').className='ov on'}function close(){$('ov').className='ov'}$('ov').onclick=function(e){if(e.target===$('ov'))close()};
+function ask(cb){if(ME){cb();return}sheet('<h3>Como você quer aparecer?</h3><div class="sub">Digite o seu nome. Não precisa de conta.</div><input class="field" id="nm" maxlength="30" placeholder="Seu nome"><button class="btn" style="width:100%" id="ok">Continuar</button>');setTimeout(function(){$('nm')&&$('nm').focus()},80);$('ok').onclick=function(){var v=$('nm').value.trim();if(!v){$('nm').focus();return}ME=v;localStorage.setItem('cvc_name',v);close();draw();cb()}}
+var TAB='i';
+function draw(){var it=ST.items,tk=it.filter(function(x){return x.by}).length;$('pb').style.width=(it.length?tk/it.length*100:0)+'%';$('pt').textContent=tk+' de '+it.length+' itens já têm quem leve';$('me').innerHTML=ME?'Você: <b>'+esc(ME)+'</b>':'';
+ $('tI').className=TAB==='i'?'on':'';$('tW').className=TAB==='w'?'on':'';$('fab').style.display=ORG?'none':'inline-flex';
+ var ob=$('orgbox');ob.innerHTML='';if(ORG)orgBox(ob,it,tk);
+ var m=$('main');m.innerHTML='';
+ if(TAB==='i'){CATS.forEach(function(c){var L=it.filter(function(x){return x.cat===c[0]});if(!L.length&&!ORG)return;var d=document.createElement('div');d.className='cat';var free=L.filter(function(x){return!x.by}).length;d.innerHTML='<h2>'+c[2]+' '+c[1]+' <small>'+(L.length?(free?free+' faltando':'completo'):'vazio')+'</small></h2>';L.forEach(function(x){d.appendChild(itemEl(x,c[2]))});m.appendChild(d)})}
+ else{var by={};it.forEach(function(x){if(x.by)(by[x.by]=by[x.by]||[]).push(x)});var ks=Object.keys(by);if(!ks.length){m.innerHTML='<p style="text-align:center;color:#8a7f79;padding:40px 0">Ninguém marcou nada ainda.</p>';return}
+  ks.forEach(function(k){var d=document.createElement('div');d.className='who';d.innerHTML='<h3><span class="av" style="width:34px;height:34px;font-size:14px;background:var(--grn);color:var(--gold);border-radius:50%;display:inline-flex;align-items:center;justify-content:center">'+esc(k[0])+'</span>'+esc(k)+(k===ME?' <small style="font:500 12px Inter;color:#157a52">(você)</small>':'')+'</h3><ul>'+by[k].map(function(x){return '<li><span>'+esc(x.name)+'</span><em>'+(x.serves?'serve '+esc(x.serves):'')+'</em></li>'}).join('')+'</ul>';m.appendChild(d)});
+  var fr=it.filter(function(x){return!x.by});if(fr.length){var w=document.createElement('div');w.className='who';w.style.background='#fffdf7';w.innerHTML='<h3>⏳ Ainda sem ninguém</h3><ul>'+fr.map(function(x){return '<li><span>'+esc(x.name)+'</span><em>'+(x.serves?'serve '+esc(x.serves):'')+'</em></li>'}).join('')+'</ul>';m.appendChild(w)}}}
+function itemEl(x,ic){var d=document.createElement('div'),mine=x.by&&x.by===ME;d.className='it '+(x.by?(mine?'mine':''):'free');
+ d.innerHTML='<div class="ic">'+ic+'</div><div class="tx"><b>'+esc(x.name)+'</b><span>'+(x.by?'<span class="own"><i class="av">'+esc(x.by[0])+'</i>'+(mine?'Você leva':esc(x.by)+' leva')+'</span>':'Ninguém marcou ainda')+(x.serves?' · <u style="text-decoration:none;white-space:nowrap">serve '+esc(x.serves)+'</u>':'')+'</span></div>';
+ if(!x.by){var b=document.createElement('button');b.className='btn sm';b.textContent='Eu levo';b.onclick=function(){ask(function(){if(x.by){toast('Alguém acabou de marcar este item');draw();return}x.by=ME;save();draw();toast('Combinado! Você leva: '+x.name)})};d.appendChild(b)}
+ else if(mine||ORG){var u=document.createElement('button');u.className='x';u.textContent=mine?'Desmarcar':'Liberar';u.onclick=function(){x.by=null;save();draw()};d.appendChild(u)}
+ if(ORG){var r=document.createElement('button');r.className='x';r.textContent='Excluir';r.onclick=function(){ST.items=ST.items.filter(function(y){return y!==x});save();draw()};d.appendChild(r)}
+ return d}
+function orgBox(ob,it,tk){var link=location.href.split('#')[0]+'#/c/demo';
+ ob.innerHTML='<div class="warn"><b>Modo organizador (exemplo).</b> Aqui você cria e apaga itens e libera quem marcou por engano. Os convidados usam o link abaixo.</div><div class="stats"><div class="stat"><b>'+it.length+'</b><span>itens</span></div><div class="stat"><b>'+tk+'</b><span>com dono</span></div><div class="stat"><b>'+(it.length-tk)+'</b><span>faltando</span></div></div><div class="org"><h3>Link para os convidados</h3><div class="lkrow"><input readonly value="'+esc(link)+'"><button class="btn sm" id="cpl">Copiar</button></div></div><div class="org"><h3>Adicionar item à lista</h3><div class="chips" id="oc">'+CATS.map(function(c,i){return '<button class="chip'+(i?'':' on')+'" data-c="'+c[0]+'">'+c[1]+'</button>'}).join('')+'</div><input class="field" id="on" maxlength="40" placeholder="Nome do item (ex.: Chester)"><input class="field" id="os" maxlength="20" placeholder="Serve quantas pessoas? (opcional)"><button class="btn" style="width:100%" id="oa">Adicionar item</button></div>';
+ var cat='prato';$('oc').onclick=function(e){var c=e.target.closest('.chip');if(!c)return;cat=c.dataset.c;[].forEach.call($('oc').children,function(x){x.className='chip'+(x===c?' on':'')})};
+ $('oa').onclick=function(){var n=$('on').value.trim();if(!n){$('on').focus();return}ST.items.push({id:'i'+Date.now(),cat:cat,name:n,serves:$('os').value.trim(),by:null});save();draw();toast('Item adicionado')};
+ $('cpl').onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(function(){toast('Link copiado')},function(){toast('Copie o link do campo')})}}
+$('tI').onclick=function(){TAB='i';draw()};$('tW').onclick=function(){TAB='w';draw()};
+$('fab').onclick=function(){ask(function(){var cat='prato';sheet('<h3>Adicionar um prato</h3><div class="sub">Não achou na lista? Cadastre o que você vai levar.</div><div class="chips" id="gc">'+CATS.map(function(c,i){return '<button class="chip'+(i?'':' on')+'" data-c="'+c[0]+'">'+c[1]+'</button>'}).join('')+'</div><input class="field" id="gn" maxlength="40" placeholder="O que você vai levar?"><input class="field" id="gs" maxlength="20" placeholder="Serve quantas pessoas? (opcional)"><button class="btn" style="width:100%" id="gok">Adicionar e marcar que eu levo</button>');
+ $('gc').onclick=function(e){var c=e.target.closest('.chip');if(!c)return;cat=c.dataset.c;[].forEach.call($('gc').children,function(x){x.className='chip'+(x===c?' on':'')})};
+ $('gok').onclick=function(){var n=$('gn').value.trim();if(!n){$('gn').focus();return}ST.items.push({id:'i'+Date.now(),cat:cat,name:n,serves:$('gs').value.trim(),by:ME});save();close();draw();toast('Adicionado! Você leva: '+n)}})};
+load();draw();
+})();
+</script>
+</body></html>
