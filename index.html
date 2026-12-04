@@ -63,6 +63,14 @@ section{padding:72px 0}
 .price{background:var(--beige);border-radius:28px;padding:36px;text-align:center;border:1.5px dashed var(--gold)}
 .final{background:var(--bur);color:#fff;text-align:center}.final h2{color:#fff;font-size:clamp(32px,6vw,52px);margin-bottom:14px}.final .btn{background:#fff;color:var(--bur);box-shadow:none}
 footer{padding:30px 0;text-align:center;font-size:13px;color:#8a7f79}
+.sub-t{font-family:'Playfair Display',Lora,serif;font-size:24px;margin:34px 0 14px}
+.addons{display:grid;gap:14px}@media(min-width:620px){.addons{grid-template-columns:repeat(2,1fr)}}@media(min-width:900px){.addons{grid-template-columns:repeat(4,1fr)}}
+.add,.combo{background:#fff;border-radius:var(--r);padding:22px;box-shadow:var(--sh);position:relative;display:flex;flex-direction:column;gap:6px}.add i{font-style:normal;font-size:28px}.add h4,.combo h4{font-family:'Playfair Display',Lora,serif;font-size:20px}.add p,.combo p{font-size:14.5px;color:#6a605b;flex:1}
+.pr{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;color:var(--bur);background:#f6e7e8;border-radius:99px;padding:6px 14px;align-self:flex-start}
+.combos{display:grid;gap:14px}@media(min-width:760px){.combos{grid-template-columns:1fr 1fr}.combo.super{grid-column:1/-1}}
+.combo.super{background:var(--grn);color:var(--cream);border:2px solid var(--gold);padding:28px}.combo.super h4{font-size:26px;color:#fff}.combo.super p{color:#d6e6dc;font-size:15.5px}.combo.super .pr{background:var(--gold);color:#3a2a10}
+.ribbon{position:absolute;top:-12px;right:20px;background:var(--bur);color:#fff;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:6px 14px;border-radius:99px;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.xbtn{color:#a33}
 /* ===== ALBUM ===== */
 #app{display:none}
 body.alb #land{display:none}body.alb #app{display:block}
@@ -108,7 +116,7 @@ body.alb #land{display:none}body.alb #app{display:block}
 .prev{display:flex;justify-content:center;margin:6px 0 14px}.prev canvas{max-height:300px;max-width:100%;border-radius:14px;box-shadow:var(--sh)}
 .field{width:100%;border:1.5px solid #e6dccd;border-radius:14px;padding:13px 15px;font:inherit;font-size:16px;background:#fff;margin-bottom:10px;outline:none}.field:focus{border-color:var(--bur)}
 .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--gr);color:#fff;padding:12px 20px;border-radius:99px;font-size:14px;z-index:99;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
-.fthumbs{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}.fthumbs canvas{height:84px;border-radius:10px;flex:none}
+.fthumbs{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}.fthumbs canvas{height:160px;border-radius:10px;flex:none}
 </style>
 </head>
 <body>
@@ -124,7 +132,7 @@ body.alb #land{display:none}body.alb #app{display:block}
  <div class="steps">
  <div class="step"><b>1</b><h3>Crie o álbum</h3><p>Escolha o nome, a capa e a data do seu Natal.</p></div>
  <div class="step"><b>2</b><h3>Compartilhe</h3><p>Mande o link ou o QR Code para a família e os amigos.</p></div>
- <div class="step"><b>3</b><h3>Todos postam</h3><p>Cada um adiciona as suas fotos, com legenda e filtro.</p></div>
+ <div class="step"><b>3</b><h3>Todos postam</h3><p>Cada um adiciona as suas fotos, com legenda e, se quiser, uma moldura de Natal.</p></div>
  <div class="step"><b>4</b><h3>Cada um baixa</h3><p>Curta, comente e baixe as fotos favoritas direto no celular.</p></div></div></div></section>
 <section class="band"><div class="wrap" style="text-align:center"><div class="eyebrow">Capas personalizadas</div><h2 class="sec-t">Uma capa com o nome da sua família.</h2><p class="lead" style="margin:0 auto">Use uma foto sua ou uma capa gráfica de Natal. Você pode trocar quando quiser.</p>
  <div class="covers"><div><div id="cvA"></div><div class="cvcap">Capa com foto</div></div><div><div id="cvB"></div><div class="cvcap">Capa gráfica</div></div></div></div></section>
@@ -133,15 +141,32 @@ body.alb #land{display:none}body.alb #app{display:block}
  <div class="feat"><i>🖼️</i><h3>Grade e posts</h3><p>Alterne entre a grade de fotos e o modo post, uma foto grande por vez.</p></div>
  <div class="feat"><i>❤️</i><h3>Curtidas e comentários</h3><p>Todo mundo reage e conversa em cada foto.</p></div>
  <div class="feat"><i>⬇️</i><h3>Download original</h3><p>As fotos são guardadas em qualidade original para baixar.</p></div></div></div></section>
-<section style="background:var(--beige)"><div class="wrap"><div class="eyebrow">Dois filtros de Natal</div><h2 class="sec-t">Fotos com clima de Natal.</h2><p class="lead">Visualize antes de aplicar. A foto original sempre fica guardada.</p>
- <div class="filtrow"><div class="fcard"><canvas id="fo"></canvas><div><h3>Natal Dourado</h3><p>Luz quente, tons de âmbar e um toque de filme antigo.</p></div></div><div class="fcard"><canvas id="fc"></canvas><div><h3>Natal Clássico</h3><p>Vermelhos ricos, verdes profundos e cores vibrantes.</p></div></div></div></div></section>
+<section style="background:var(--beige)"><div class="wrap"><div class="eyebrow">Molduras e efeitos de Natal · opcional</div><h2 class="sec-t">Fotos com enfeites de Natal.</h2><p class="lead">Quer um toque a mais? Escolha uma moldura com enfeites de Natal ou publique a foto sem nada. É opcional, cada pessoa escolhe. Você vê antes de aplicar e a foto original sempre fica guardada.</p>
+ <div class="filtrow"><div class="fcard"><canvas id="fo"></canvas><div><h3>Natal Dourado</h3><p>Guirlanda, luzinhas e laços dourados, com luz quente de filme antigo.</p></div></div><div class="fcard"><canvas id="fc"></canvas><div><h3>Natal Clássico</h3><p>Azevinho, laço vermelho e luzes coloridas, com cores vibrantes de Natal.</p></div></div></div></div></section>
+<section><div class="wrap"><div class="eyebrow">Privacidade</div><h2 class="sec-t">Seu álbum, suas regras.</h2><p class="lead">Só entra quem recebe o link. E, se você quiser, com senha.</p>
+ <div class="feats"><div class="feat"><i>🔗</i><h3>Link secreto</h3><p>O endereço do álbum não aparece em buscas e não dá para adivinhar.</p></div>
+ <div class="feat"><i>🔒</i><h3>Senha opcional</h3><p>Além do link, quem contratou pode definir uma senha. Só quem tem o link e a senha entra.</p></div>
+ <div class="feat"><i>🗑️</i><h3>Apague suas fotos</h3><p>Postou e não gostou? Cada pessoa pode apagar as fotos que ela mesma publicou.</p></div></div></div></section>
 <section><div class="wrap"><div class="eyebrow">Compartilhe no Instagram</div><h2 class="sec-t">Stories, feed e carrossel.</h2><p class="lead">Escolha o formato, revise e publique você mesmo no Instagram. Sem marca d'água e sem logo.</p></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="price"><div class="eyebrow">Planos</div><h2 class="sec-t" style="font-size:30px">Valores em breve</h2><p class="lead" style="margin:0 auto">Esta área será configurada com os planos do Álbum de Natal.</p></div></div></section>
+<section id="planos"><div class="wrap"><div class="eyebrow">Planos e adicionais</div><h2 class="sec-t">Escolha só o álbum ou monte o seu combo de Natal.</h2><p class="lead">Contrate cada item separado ou junte tudo em combo. Os valores serão definidos em breve.</p>
+ <h3 class="sub-t">Avulsos</h3>
+ <div class="addons">
+  <div class="add"><i>📸</i><h4>Álbum de Natal</h4><p>Álbum compartilhado com link, QR Code, feed, curtidas e comentários.</p><span class="pr">Valor a definir</span></div>
+  <div class="add"><i>💌</i><h4>Convite natalino</h4><p>Convite digital com moldura de Natal e os botões de link que você quiser.</p><span class="pr">Valor a definir</span></div>
+  <div class="add"><i>🎁</i><h4>Amigo secreto</h4><p>Sorteio do amigo secreto da família ou do grupo, online.</p><span class="pr">Valor a definir</span></div>
+  <div class="add"><i>🍽️</i><h4>Lista da ceia</h4><p>Todo mundo vê o cardápio e quem leva o quê para a ceia.</p><span class="pr">Valor a definir</span></div></div>
+ <h3 class="sub-t">Combos natalinos</h3>
+ <div class="combos">
+  <div class="combo"><h4>Álbum + Ceia</h4><p>Álbum de Natal + lista da ceia.</p><span class="pr">Valor a definir</span></div>
+  <div class="combo"><h4>Álbum + Convite</h4><p>Álbum de Natal + convite natalino.</p><span class="pr">Valor a definir</span></div>
+  <div class="combo super"><b class="ribbon">Combão</b><h4>Super Combo Natalino</h4><p>Convite natalino com moldura e botões de link + amigo secreto + lista da ceia + álbum de Natal. Tudo em um só.</p><span class="pr">Valor a definir</span></div></div></div></section>
 <section class="faq"><div class="wrap"><div class="eyebrow">Dúvidas</div><h2 class="sec-t">Perguntas frequentes</h2>
  <details><summary>Precisa baixar aplicativo?</summary><p>Não. O álbum abre pelo link ou pelo QR Code, direto no navegador do celular.</p></details>
- <details><summary>Quem consegue ver o álbum?</summary><p>Apenas quem tem o link. O álbum não aparece em buscas, mas lembre que qualquer pessoa com o link pode acessar.</p></details>
+ <details><summary>Quem consegue ver o álbum?</summary><p>Apenas quem tem o link. Se quem contratou ativar a senha opcional, é preciso o link e a senha. O álbum não aparece em buscas, mas lembre que, sem senha, qualquer pessoa com o link pode acessar.</p></details>
  <details><summary>Preciso criar conta para postar?</summary><p>Não. O convidado só digita o nome que quer exibir.</p></details>
  <details><summary>Posso baixar as fotos em qualidade original?</summary><p>Sim. A foto original é guardada separada da versão com filtro.</p></details>
+ <details><summary>As molduras de Natal são obrigatórias?</summary><p>Não. São opcionais: cada pessoa escolhe se quer moldura ao postar a foto, ou publica sem nada.</p></details>
+ <details><summary>Dá para apagar uma foto?</summary><p>Sim. Quem postou pode apagar as suas próprias fotos.</p></details>
  <details><summary>Dá para publicar direto no Instagram?</summary><p>O navegador abre o compartilhamento do celular e você escolhe o Instagram, revisa e publica. Se o seu aparelho não permitir, você baixa a imagem e envia pelo Instagram.</p></details></div></section>
 <section class="final"><div class="wrap"><h2>Seu Natal merece um álbum inteiro.</h2><p class="lead" style="margin:0 auto 24px;color:#f5dcdf">Comece agora e deixe todo mundo contribuir.</p><a class="btn" href="#/novo">Quero meu álbum de Natal</a></div></section>
 <footer><img src="assets/logo.png" alt="Creativy" style="height:34px;display:block;margin:0 auto 8px">Álbum de Natal · Cada momento merece ser lembrado.</footer>
